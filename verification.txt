@@ -1,0 +1,70 @@
+Local verification of erdos1088_polynomial
+Checked 2026-12-19 UTC
+Lean 4.37.1, Linux x86_64
+Compiler commit 6be762c4573d467cf3159beda61a8e74cc269a36
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+Result
+- lake build Challenge Solution succeeded.
+- lake comparator compared the standalone statement and proved declaration.
+- Lean's default kernel, Nanoda, and con-ron accepted the solution.
+- Allowed axioms: propext, Classical.choice, Quot.sound.
+- The combined local runner exited with status 0.
+
+Challenge.lean has one intentional proof placeholder for the comparison.
+Solution.lean contains the complete proof. The build emitted deprecation
+warnings from the newer Mathlib and Lean. The source remains identical
+to the previously checked module versions.
+This is a local check. It does not constitute Palomar registration or
+independent mathematical review of the paper or novelty.
+
+SHA-256 of the verified sources
+c033a6f462333daf69cbb088d0e3ed41ccc75a240a32e802836e4cfc83df1651  Challenge.lean
+0d34438637d1e5b92e08aa2dacef840afc4e9ae45c5ebe5180303c57dfaa39db  Solution.lean
+
+Comparator transcript
+Resolving dependencies
+Building Challenge
+⚠ [2005/2007] Replayed Challenge
+warning: Challenge.lean:7:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: Challenge.lean:23:8: declaration uses `sorry`
+Build completed successfully (2007 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, erdos1088_polynomial, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [3251/3253] Replayed Solution
+warning: Solution.lean:10:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: Solution.lean:741:39: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Solution.lean:741:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:741:60: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: Solution.lean:1101:0: erdos1088_polynomial {d n : ℕ} (hn : 3 ≤ n) (X : Finset (Fin d → ℝ))
+  (hX : 3 + (n.choose 2).choose 2 * (d + (n * (n - 1).choose 2 - 1)).choose (n * (n - 1).choose 2 - 1) < X.card) :
+  ∃ Y ⊆ X,
+    Y.card = n ∧
+      ∀ a ∈ Y,
+        ∀ b ∈ Y,
+          a ≠ b → ∀ c ∈ Y, ∀ e ∈ Y, c ≠ e → ∑ i, (a i - b i) ^ 2 = ∑ i, (c i - e i) ^ 2 → a = c ∧ b = e ∨ a = e ∧ b = c
+info: Solution.lean:1102:0: 'erdos1088_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1104:0: 'Rainbow1088.distinct_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3253 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, erdos1088_polynomial, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: accepted 15856 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

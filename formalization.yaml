@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "A polynomial bound for distinct-distance subsets in high dimension"
+  description: >-
+    Let n >= 3, let d be the dimension, and put m = binom(n, 2) and
+    h = n * binom(n - 1, 2). Every finite set of at least
+    4 + binom(m, 2) * binom(d + h - 1, h - 1) points in real
+    d-dimensional coordinate space contains n points with distinct
+    distances for all unordered pairs. The formal conclusion compares
+    squared Euclidean distances and identifies equal-distance pairs only
+    up to exchanging their endpoints. For each fixed n this gives a
+    polynomial sufficient cardinality in d, addressing the stronger
+    growth question associated with Erdős problem 1088.
+  authors:
+    - "Pardhu Kandipati"
+  responsible_maintainers:
+    - "Pardhu Kandipati"
+  license: "MIT"
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10"]
+sources:
+  - title: "A polynomial bound for distinct-distance subsets in high dimension"
+    type: "original-proof"
+    location: "paper/Erdos-1088.pdf"
+    relationship: "other"
+    note: >-
+      The argument and its formalization were generated in this project.
+      This is the first presentation within the project; independent
+      novelty and priority assessment remain pending.
+  - title: "On some problems of elementary and combinatorial geometry"
+    authors: ["Paul Erdős"]
+    type: "paper"
+    id: "https://www.renyi.hu/~p_erdos/1975-25.pdf"
+    location: "Ann. Mat. Pura Appl. 103 (1975), 99–108"
+    relationship: "background"
+    note: "Historical question on subexponential growth."
+  - title: "Erdős Problem 1088"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/1088"
+    relationship: "background"
+  - title: "Erdős problem 1088, working report"
+    authors: ["P. White"]
+    type: "web discussion"
+    id: "https://erdosproblemaday.com/report/1088"
+    relationship: "background"
+    note: "Working report credited to P. White and Claude, cited for the lower-bound construction."
+  - title: "Subexponential bounds for distinct-distance subsets"
+    authors: ["W. Howe", "G. Huffman", "J. Kohlmeyer", "L. Kruer"]
+    type: "paper"
+    id: "https://hexagonmath.org/pdf/2611.00766v1"
+    relationship: "background"
+    note: "Earlier subexponential bound."
+  - title: "Distinct distances in high dimension"
+    authors: ["Friedrich Eibl"]
+    type: "paper"
+    id: "https://github.com/friedrich-eibl/math/blob/45febcc/erdos-1088/paper/Erdos1088.tex"
+    relationship: "background"
+    note: >-
+      Earlier subexponential bound. The discussion following Theorem 1
+      identifies polynomial versus superpolynomial growth as unresolved.
+related_formalizations:
+  - id: "https://github.com/friedrich-eibl/math/tree/45febcc/erdos-1088"
+    relationship: "independent"
+    note: "Earlier subexponential bound; the present argument gives a polynomial upper bound."
+status:
+  scope: >-
+    The compared theorem erdos1088_polynomial establishes the explicit
+    finite threshold for arbitrary finite sets of distinct real coordinate
+    vectors. Its hypothesis is n >= 3 and the cardinality exceeds the
+    threshold minus one. It covers arbitrary finite dimensions in Lean.
+    The sharper four-point refinement and the full interpolation
+    statement in the paper are outside this compared theorem.
+    The exact sharp growth exponent is undetermined here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (exact original backend model IDs unrecorded)"]
+      framework: "Codex multi-agent session"
+      tool_setup: "One manager and three subagents, with Lean, Mathlib, local shell and literature search."
+      prompting_notes: >-
+        Pardhu Kandipati initiated and directed the overall open-mathematics
+        research task and accepted responsibility as the project maintainer.
+        The Codex team selected the specific problem and developed the
+        mathematical argument, Lean formalization and written exposition.
+        Codex performed the machine checks. No independent human proof
+        review is documented.
+  notes: "AI contributions were substantive throughout proof development, formalization, writing and checking. Exact original backend model IDs and costs were not recorded."
+review:
+  status: "self-assessed"
+  notes: >-
+    The overall project performed local machine checks; see verification.txt.
+    The original proof compiled under Lean 4.33.0 and passed kernel replay.
+    The modularized source was later built with Lean 4.37.1 and the local
+    Comparator check passed using Lean, Nanoda and con-ron. Challenge.lean
+    contains the intentional theorem stub; Solution.lean has no proof
+    placeholders. Independent expert review, novelty assessment and
+    Palomar review remain pending.
+fidelity:
+  divergences: >-
+    The historical subexponential question had an affirmative answer in
+    earlier work. This formal result supplies an explicit polynomial
+    upper bound via a different argument. The paper also discusses
+    auxiliary interpolation and a sharper n = 4 bound beyond the
+    compared formal theorem.
+acknowledgements: "Lean, Mathlib, and the mathematical literature cited in the accompanying paper."

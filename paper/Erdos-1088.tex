@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{accent}{HTML}{006960}
+\definecolor{slate}{HTML}{526679}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{\shorttitle}}
+\fancyhead[R]{\small\textcolor{slate}{\topic}}
+\fancyfoot[L]{\footnotesize\textcolor{slate}{Research draft \enspace / \enspace 19 December 2026}}
+\fancyfoot[R]{\textcolor{slate}{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topblock}[2]{%
+{\color{accent}\sffamily\bfseries\small #1\par}\vspace{6pt}%
+{\color{ink}\LARGE\bfseries #2\par}\vspace{7pt}
+{\small\color{slate}Project initiated and maintained by Pardhu Kandipati\par
+AI-generated mathematical argument \enspace / \enspace For independent review\par}
+\vspace{9pt}{\color{accent}\hrule height 1.1pt}\vspace{10pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arclen}{\operatorname{length}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.035}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\shorttitle}{Distinct distances in high dimension}
+\newcommand{\topic}{Erd\H{o}s 1088 \enspace / \enspace Polynomial bound}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\B}[2]{\binom{#1}{#2}}
+\newcommand{\vv}[1]{\left\|#1\right\|_2}
+\hypersetup{pdftitle={A polynomial bound for distinct-distance subsets in high dimension},pdfauthor={Pardhu Kandipati (project maintainer)}}
+\begin{document}
+\topblock{DISCRETE GEOMETRY \enspace / \enspace ERD\H{O}S 1088}
+{A polynomial bound for distinct-distance\\subsets in high dimension}
+
+\noindent
+Call a finite set \emph{rainbow} if the distances between its unordered
+pairs of different points are all different. Let \(f_d(n)\) be the
+least \(N\) such that every \(N\)-point subset of \(\R^d\) has a
+rainbow subset of size \(n\). We resolve the question of polynomial
+versus superpolynomial growth for fixed \(n\) identified in the
+introduction of Eibl~\cite{eibl}.
+
+\begin{theorem}\label{main}
+For \(n\ge 3\) and \(d\ge 1\), write
+\[
+            m=\binom n2,\qquad L=\binom{n-1}2,\qquad h=nL.
+\]
+Then
+\[
+       \boxed{\displaystyle f_d(n)\le 4+\binom m2\binom{d+h-1}{h-1}.}
+\]
+In particular \(f_d(n)=O_n(d^{h-1})\). For \(n=4\) this gives
+\(f_d(4)\le 4+15\binom{d+11}{11}\).
+\end{theorem}
+
+\noindent
+The explicit bound in Theorem~\ref{main} is formalized in Lean~4.
+The main idea is to assign signed weights to the points. We choose
+them so that all weighted moments below a certain order vanish.
+The first nonzero moment then selects points one at a time. At every
+step a sum of squares guarantees that at least one new point both
+avoids all forbidden distances and preserves a nonzero moment for
+the next step.
+
+\paragraph{Earlier results.}
+Erd\H{o}s~\cite{erdos} asked in particular whether
+\(\log f_d(n)=o(d)\) for fixed \(n\).
+Howe, Huffman, Kohlmeyer and Kruer~\cite{howe} obtained
+\(2^{O_n(\sqrt d\log(d+2))}\), and Eibl~\cite{eibl} obtained
+\(2^{O_n(\sqrt d)}\). These bounds already give an affirmative answer.
+We prove a polynomial bound by a different argument.
+The sharp exponent is still undetermined here for \(n\ge4\).
+
+For comparison, put \(s=m-1\) and \(d\ge s\).
+All \(0,1\) vectors of weight \(s\) in dimension \(d+1\) lie in a
+\(d\)-dimensional affine space. Their squared distances are among
+\(2,4,\ldots,2s\). Adjoin the center with all coordinates \(s/(d+1)\).
+A subset of size \(n\) containing the center has at least two equal
+distances from it. A subset avoiding it has at most \(s\) distances.
+This known construction~\cite{report,eibl} gives
+\[
+                       f_d(n)\ \ge\ \binom{d+1}s+2 .
+\]
+
+\newpage
+
+
+\section{The inner product problem}
+For finite \(P\subseteq\R^d\), call an ordered list of distinct points of
+\(P\) \emph{admissible} if all its pairwise inner products are different.
+The order is just for specifying signs in products. If \(P\) lies on a
+sphere centered at the origin, this is equivalent to being rainbow, since
+\(\vv{x-y}^2=2R^2-2\ip xy\), where \(R\) is the radius.
+
+\begin{theorem}\label{inner}
+If \(P\) has no admissible list of length \(n\), every function on \(P\)
+is the restriction of a real polynomial of total degree at most \(h-1\).
+In particular \(|P|\le\binom{d+h-1}{h-1}\).
+\end{theorem}
+
+\noindent
+In this statement the vectors need not have equal lengths.
+We prove the interpolation assertion on paper. The Lean proof directly
+derives the cardinality bound by the same argument.
+
+\subsection{The first nonzero moment}
+Suppose there were a function outside the image of the restriction map.
+Finite-dimensional linear algebra gives real numbers \(w_x\), \(x\in P\),
+not all zero, with
+\[
+             \sum_{x\in P}w_x p(x)=0\qquad(\deg p\le h-1).
+\]
+Some monomial has nonzero weighted sum. Indeed an indicator function
+of a single point \(x\in P\) is obtained by multiplying, for each other
+\(y\in P\), an affine function equal to one at \(x\) and zero at \(y\).
+Let \(t\ge h\) be the least degree of a monomial with nonzero sum.
+
+Write \(x^{\otimes q}\) for the array of ordered products of \(q\)
+coordinates of \(x\), including repetitions, with \(x^{\otimes 0}=1\).
+Thus
+\[
+ \sum_{x\in P}w_x x^{\otimes t}\ne 0,\qquad
+        \ip{x^{\otimes q}}{z^{\otimes q}}=\ip xz^q.
+\]
+Every weighted sum of a polynomial of degree at most \(t\) equals the
+weighted sum of its homogeneous part of degree \(t\).
+For a list \(Y\) of length \(j\), define
+\[
+ k_j=jL+\binom j2,\qquad
+ W_Y(x)=\prod_{a\in Y} A_a(x)^L
+             \prod_{a\text{ before }b\text{ in }Y}(A_a(x)-A_b(x)),
+ \qquad A_a(x)=\ip xa.
+\]
+The polynomial is homogeneous of degree \(k_j\), allowing the zero
+polynomial. We have \(k_0=0\), \(k_{n-1}=h\), and
+\(k_{j+1}=k_j+L+j\). In particular every \(k_j\) below is at most \(t\).
+
+\newpage
+\subsection{A polynomial that tests a new point}
+For an admissible \(Y\) with \(j\le n-1\), let \(B_Y\) consist of the
+\(\binom j2\) old inner products between distinct points. For the
+singleton \(Y=(a)\), instead put \(B_Y=\{\ip aa\}\).
+Set
+\[
+ F_Y(x)=
+ \prod_{a\in Y}\left(A_a(x)^{L-|B_Y|}
+           \prod_{r\in B_Y}(A_a(x)-r)\right)
+ \prod_{a\text{ before }b\text{ in }Y}(A_a(x)-A_b(x)).
+\]
+The exponents are nonnegative since \(L\ge 1\). This polynomial has
+degree at most \(k_j\) and its degree-\(k_j\) part is \(W_Y\).
+Both polynomials equal one for the empty list.
+
+If \(F_Y(z)\ne0\), the new inner products are distinct and avoid all
+old ones. Also \(z\notin Y\). For a singleton this follows from its
+special forbidden value. For \(j\ge2\), if \(z\in Y\), take a different
+\(b\in Y\) to get \(A_b(z)\in B_Y\), a contradiction.
+Thus prepending \(z\) gives an admissible list. Only this one direction
+of the test is needed.
+
+\subsection{Why a suitable point always exists}
+Define the moment remaining after the choices \(Y\) to be
+\[
+                 T_Y=\sum_{x\in P} w_x W_Y(x)x^{\otimes(t-k_j)}.
+\]
+We start with \(T_\varnothing\ne0\). Suppose \(j<n-1\) and \(T_Y\ne0\).
+For a candidate \(z\), put \(u=\ip xz\), \(q=t-k_{j+1}\).
+The formula for \(W\) gives the following identity, where \((z,Y)\)
+means prepending \(z\) and the polynomials may be evaluated even for
+lists with repeated entries.
+\begin{align*}
+ \sum_{z\in P}w_z F_Y(z)\ip{T_{(z,Y)}}{z^{\otimes q}}
+ &=\sum_{x,z\in P}w_x w_z W_Y(x)F_Y(z)
+                 u^{L+q}\prod_{a\in Y}(u-A_a(x))\\
+ &=\sum_{x,z\in P}w_xw_z W_Y(x)W_Y(z)u^{t-k_j}\\
+ &=\vv{T_Y}^2 .
+\end{align*}
+For the middle equality, fix \(x\) and count degrees in \(z\).
+The degree is at most \(k_j+L+q+j=t\).
+Only the top part contributes after summing over \(z\). In that part
+\(F_Y(z)\) becomes \(W_Y(z)\), and each of the last \(j\) factors
+contributes \(u\).
+The final equality is the tensor inner product identity.
+
+The right side is strictly positive. Some \(z\) therefore has
+\(F_Y(z)\ne0\) and \(T_{(z,Y)}\ne0\). This produces a longer admissible
+list with nonzero remaining moment.
+
+
+\newpage
+\subsection{The last point and the dimension bound}
+After \(n-1\) choices we have an admissible \(Y\) with \(T_Y\ne0\).
+But \(F_Y\) vanishes on \(P\) if there is no admissible list of length
+\(n\). Multiplying by \(x^{\otimes(t-h)}\) and again taking the top part,
+\[
+           0=\sum_{x\in P}w_x F_Y(x)x^{\otimes(t-h)}
+             =\sum_{x\in P}w_x W_Y(x)x^{\otimes(t-h)}=T_Y.
+\]
+This contradiction establishes interpolation.
+The number of monomials in \(d\) variables of total degree at most \(h-1\)
+is \(\binom{d+h-1}{h-1}\), by padding with an extra variable evaluated
+at one. This finishes Theorem~\ref{inner}.\hfill\(\square\)
+
+\section{Passing to distances in arbitrary point sets}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let \(X\subseteq\R^d\) be a set of \(N\) points with no rainbow
+\(n\)-set. Fix a point \(a\in X\) and a positive radius \(R\).
+The points of \(X\) on the corresponding sphere, translated by \(-a\),
+have no admissible \(n\)-set. Theorem~\ref{inner} bounds their number by
+\[
+                              M=\binom{d+h-1}{h-1}.
+\]
+Assume \(N\ge\max(n,4)\) and take a uniformly random ordered sample
+of \(n\) different points. Fix two different edges of the sample.
+Choose an endpoint belonging to the first but not the second and expose
+the other endpoints of the two edges. There are at most three exposed
+points. For equality of the two distances, the remaining endpoint
+must lie on a specified sphere about the exposed endpoint of its edge.
+The conditional probability is therefore at most \(M/(N-3)\).
+
+Every sample has a collision, so by the union bound
+\[
+                     1\le \binom m2\frac{M}{N-3}.
+\]
+Rearranging shows \(N\le 3+\binom m2 M\), also true for
+\(N<\max(n,4)\). Adding one proves the theorem.
+\end{proof}
+
+One can save points in the bound on \(M\) without changing its power
+of \(d\). On a sphere the multiples of
+\(\sum_i x_i^2-R^2\) of degree at most \(h-1\) restrict to zero.
+Thus \(M\) can be reduced by \(\binom{d+h-3}{h-3}\) when \(h\ge3\).
+The formal proof uses the simpler estimate.
+\newpage
+
+
+\section{Four points}
+Here is a separate refinement for \(n=4\). It uses one component of a
+polynomial in two variable points in place of the single-point extension
+test. This section is a paper proof.
+
+\begin{proposition}\label{four}
+For any finite set of real vectors with no admissible four-set,
+polynomials of degree at most ten interpolate arbitrary data on the set.
+In particular,
+\[
+                          f_d(4)\le4+15\binom{d+10}{10}.
+\]
+\end{proposition}
+\begin{proof}
+Suppose interpolation fails and take the weights from Section~1
+with first nonzero moment \(t\ge11\). Fix two distinct anchors \(a,b\)
+and use the abbreviations
+\[
+        A(x)=\ip ax,\quad B(x)=\ip bx,\quad r=\ip ab,\quad u=\ip xz.
+\]
+With \(C_1=A,C_2=B\), define
+\begin{align*}
+ F(x)&=(A(x)-r)(B(x)-r)(A(x)-B(x)),\\
+ R(x,z)&=\prod_{i,j=1}^2(C_i(x)-C_j(z)),\\
+ E(x,z)&=(u-r)\prod_{i=1}^2(u-C_i(x))(u-C_i(z)).
+\end{align*}
+For all \(x,z\in P\) we have \(F(x)F(z)R(x,z)E(x,z)=0\).
+The factors test all pairs of the six inner products. Repeating an
+anchor makes one \(F\) vanish, and \(x=z\) makes \(R\) vanish.
+
+Multiply the identity by \(A(z)B(z)u^{t-11}\) and sum with weights
+\(w_xw_z\). The total degree is at most \(2t\), so only the part of
+degree \(t\) in each variable survives. Use the leading parts of
+\(F(x),F(z),E(x,z)\), the last being \(u^5\).
+From \(R\) we need the part of degree three in \(x\) and one in \(z\),
+which is
+\[
+                 -A(x)B(x)(A(x)+B(x))(A(z)+B(z)).
+\]
+Putting \(J_{a,b}(x)=A(x)^2B(x)^2(A(x)^2-B(x)^2)\), the result is
+\[
+                   0=-\vv{\sum_x w_x J_{a,b}(x)x^{\otimes(t-6)}}^2.
+\]
+For fixed \(a\), contract the vanishing tensor with \(b^{\otimes(t-6)}\),
+multiply by \(w_b A(b)^2\) and sum over \(b\). We may include the
+term \(b=a\) since \(J_{a,a}=0\). To contribute, a term must have
+degree at least \(t\) in \(b\), so only the
+\(-A(x)^2 B(x)^4\) term of \(J_{a,b}\) then survives. This gives
+\(-\vv{\sum_x w_x A(x)^2 x^{\otimes(t-2)}}^2=0\).
+Contract the new vanishing tensor with \(a^{\otimes(t-2)}\)
+and sum with weights \(w_a\). The result is
+\(\vv{\sum_xw_x x^{\otimes t}}^2=0\), a contradiction.
+The sphere reduction finishes the proof.
+\end{proof}
+\newpage
+
+\section{Formal verification}
+
+The accompanying \texttt{Solution.lean} proves the explicit
+inequality of Theorem~\ref{main} for arbitrary finite point sets.
+The last theorem, \texttt{erdos1088\_polynomial}, uses points of type
+\(\mathtt{Fin}\ d\to\R\). It assumes \(n\ge3\) and
+\[
+          3+\binom m2\binom{d+h-1}{h-1}<|X|,
+\]
+and returns \(Y\subseteq X\) of size \(n\). For every \(a,b,c,e\in Y\)
+with \(a\ne b\) and \(c\ne e\), it proves
+\[
+  \sum_{i=1}^d (a_i-b_i)^2=\sum_{i=1}^d(c_i-e_i)^2
+  \quad\Longrightarrow\quad
+  (a=c\ \land\ b=e)\ \lor\ (a=e\ \land\ b=c).
+\]
+The displayed sums are squared Euclidean distances, so their equality
+is equivalent to equality of distances. All terms of the bound and the
+pair comparison are expanded in the statement.
+
+\paragraph{Reading the file.}
+The lemma \texttt{weights} supplies the signed weights when the point
+count exceeds the dimension bound. The \texttt{energy} lemmas express
+tensor norms using sums of powers of inner products.
+The central identity is \texttt{moment\_identity}. The lemmas
+\texttt{advance} and \texttt{final\_point} complete the selection.
+The theorem \texttt{inner\_product\_bound} gives the numerical conclusion
+of Theorem~\ref{inner}. The probabilistic argument in Section~2 becomes
+a finite counting argument on permutations in \texttt{counting\_bound}
+and \texttt{geometry}. The separate refinement in Section~3 is outside
+this formalization.
+
+\paragraph{Reproduction.}
+The original proof passed the Lean 4.33.0 build and kernel replay.
+This package pins Lean 4.37.1 and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}{\texttt{58f6e1abecd1}}.
+To reproduce the later local checks, run \texttt{bash verify.sh}.
+The standalone statement in \texttt{Challenge.lean} is compared to
+\texttt{Solution.lean}; Lean, Nanoda and con-ron accepted the solution.
+The permitted axioms are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The solution contains no proof placeholders.
+Independent mathematical review and novelty assessment are pending.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1975-25.pdf}
+{On some problems of elementary and combinatorial geometry},
+\emph{Ann. Mat. Pura Appl.} (4) \textbf{103} (1975), 99--108.
+\bibitem{report} P. White and Claude,
+\href{https://erdosproblemaday.com/report/1088}{Erd\H{o}s problem 1088,
+working report}, Erd\H{o}s Problem a Day, July 2026.
+\bibitem{howe} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer,
+\href{https://hexagonmath.org/pdf/2611.00766v1}
+{Subexponential bounds for distinct-distance subsets},
+Hexagon 2611.00766v1, November 2026.
+\bibitem{eibl} F. Eibl,
+\href{https://github.com/friedrich-eibl/math/blob/45febcc/erdos-1088/paper/Erdos1088.tex}
+{Distinct distances in high dimension}, manuscript, revision
+\texttt{45febcc}. See the paragraph after Theorem~1.
+\end{thebibliography}
+\endgroup
+\end{document}
